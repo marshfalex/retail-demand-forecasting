@@ -28,7 +28,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Feature engineering produces calendar, lag (1/7/14/28/365), and rolling-window features computed per `(store, item)` group with shift-before-rolling, and unit tests on synthetic fixtures prove no cross-series or future leakage.
   3. A single chronological split function owns train/validation/holdout cutoffs and is the only place those cutoffs are defined, ready for reuse by every later model stage.
   4. Code in the repo passes ruff lint/format checks automatically via a configured pre-commit hook.
-**Plans**: TBD
+**Plans**: 5 plans
+Plans:
+- [ ] 01-01-PLAN.md — Scaffold package, config.yaml + typed loader, ruff/pre-commit hygiene (REPO-04)
+- [ ] 01-02-PLAN.md — Kaggle data ingestion + one-time setup checkpoint (DATA-01)
+- [ ] 01-03-PLAN.md — pandera schema + clean stage to typed interim parquet (DATA-02)
+- [ ] 01-04-PLAN.md — Feature builder (calendar/lag/rolling) + chronological split (FEAT-01, FEAT-02)
+- [ ] 01-05-PLAN.md — Synthetic-fixture leakage & split tests (FEAT-03)
 
 ### Phase 2: Baseline & XGBoost Models with Walk-Forward Validation
 **Goal**: Users can train and honestly compare two forecasting models under identical, leakage-safe validation, producing a defensible headline "% improvement" number.
@@ -71,7 +77,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Scaffold, Data Ingestion & Feature Engineering | 0/TBD | Not started | - |
+| 1. Scaffold, Data Ingestion & Feature Engineering | 0/5 | Planned | - |
 | 2. Baseline & XGBoost Models with Walk-Forward Validation | 0/TBD | Not started | - |
 | 3. Evaluation Report, Testing & CI | 0/TBD | Not started | - |
 | 4. Dashboard, Deployment & Documentation | 0/TBD | Not started | - |
