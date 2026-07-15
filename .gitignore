@@ -1,0 +1,15 @@
+# Credentials
+kaggle.json
+.kaggle/
+
+# Data (raw and interim are gitignored; data/processed/ is tracked)
+data/raw/
+data/interim/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
