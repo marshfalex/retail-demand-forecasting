@@ -1,0 +1,105 @@
+# Requirements: Retail Demand Forecasting
+
+**Defined:** 2026-07-15
+**Core Value:** A recruiter or hiring manager can click a live demo link (or watch a screen recording), see actual-vs-predicted demand working, and read one measurable headline result (XGBoost's % improvement over a seasonal-naive baseline) — all backed by a clean, tested, reproducible GitHub repo.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Data Pipeline
+
+- [ ] **DATA-01**: User can fetch the Kaggle Store Item Demand dataset via one documented command (one-time Kaggle auth/rule-acceptance documented); `kaggle.json` and raw data are gitignored
+- [ ] **DATA-02**: Cleaning stage validates schema and converts raw CSV to typed interim parquet
+
+### Feature Engineering
+
+- [ ] **FEAT-01**: Pipeline generates calendar, lag (1/7/14/28/365), and rolling-window features computed per (store, item) group with shift-before-rolling
+- [ ] **FEAT-02**: A single chronological split function owns train/validation/holdout cutoffs and is reused by every model
+- [ ] **FEAT-03**: Unit tests on synthetic fixtures prove no cross-series or future leakage in feature generation
+
+### Models & Validation
+
+- [ ] **MODL-01**: Seasonal-naive baseline produces forecasts for every (store, item) series
+- [ ] **MODL-02**: XGBoost model trains with walk-forward validation (`TimeSeriesSplit`), light tuning only
+- [ ] **MODL-03**: Baseline and XGBoost are evaluated on identical holdout rows/dates
+- [ ] **MODL-04**: XGBoost model serialized with native `save_model()` JSON (not pickle)
+
+### Evaluation & Report
+
+- [ ] **EVAL-01**: RMSE, MAE, WAPE, and floor-guarded MAPE computed for both models on the holdout
+- [ ] **EVAL-02**: Evaluation report includes error-analysis plots (residuals, error by segment, worst-performing series)
+- [ ] **EVAL-03**: Evaluation report includes XGBoost feature-importance plot
+- [ ] **EVAL-04**: Pipeline writes `predictions.parquet` + `metrics.json` artifacts sized for git and dashboard consumption
+
+### Dashboard
+
+- [ ] **DASH-01**: User can filter by store and item
+- [ ] **DASH-02**: User sees actual vs. predicted demand chart for the selected series
+- [ ] **DASH-03**: User sees headline metric cards (RMSE/MAE/WAPE + % improvement over baseline)
+- [ ] **DASH-04**: User can view error-by-segment (worst stores/items) breakdown
+- [ ] **DASH-05**: User can view feature importance in-app
+- [ ] **DASH-06**: Dashboard loads only precomputed artifacts via `st.cache_data` — no live inference or retraining
+
+### Deployment
+
+- [ ] **DEPL-01**: Dashboard runs locally with one command
+- [ ] **DEPL-02**: Dashboard deployed to Streamlit Community Cloud at a public URL, with deployed predictions verified against local output
+
+### Repo Engineering
+
+- [ ] **REPO-01**: One-command CLI runs the full pipeline: raw data → trained models → report artifacts
+- [ ] **REPO-02**: pytest suite covers pipeline functions using synthetic fixtures (CI needs no Kaggle data)
+- [ ] **REPO-03**: GitHub Actions CI runs ruff + pytest on push; badge on README
+- [ ] **REPO-04**: ruff + pre-commit configured for lint/format
+
+### Documentation
+
+- [ ] **DOCS-01**: README leads with the problem, headline % improvement result, live demo link, and reproduce steps
+- [ ] **DOCS-02**: README includes a no-leakage methodology section (grouped features + temporal CV)
+- [ ] **DOCS-03**: Screen recording of the working dashboard linked in README
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Evaluation & Dashboard
+
+- **EVAL-05**: MASE metric alongside WAPE
+- **DASH-07**: Downloadable forecast CSV from the dashboard
+- **EVAL-06**: Prediction intervals / uncertainty quantification
+
+### Models
+
+- **MODL-05**: Additional model comparison (LightGBM or Prophet)
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| Docker | Adds setup time against 2-week deadline; unnecessary for a single Streamlit service |
+| Deep learning models (LSTM/transformers) | Heavy deps; dilutes the single clean baseline-vs-XGBoost headline |
+| Streaming/real-time data ingestion | Dataset is static; batch pipeline tells the story |
+| Cloud infra beyond Streamlit Community Cloud | Free tier suffices for a demo; AWS/GCP is overkill |
+| Heavy hyperparameter search | The story is the pipeline, not leaderboard chasing |
+| In-app retraining / live model inference | Breaches ~1GB Streamlit Cloud ceiling; risks killing the demo while a recruiter watches |
+| MAPE as sole/primary metric | Documented trap on zero/low-demand days; WAPE is the headline % metric |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| (populated by roadmap) | | |
+
+**Coverage:**
+- v1 requirements: 28 total
+- Mapped to phases: 0
+- Unmapped: 28 ⚠️
+
+---
+*Requirements defined: 2026-07-15*
+*Last updated: 2026-07-15 after initial definition*
