@@ -1,0 +1,7 @@
+pandas==3.0.3
+pyarrow>=13.0.0
+pandera[pandas]==0.32.1
+pyyaml>=6.0
+kagglehub>=0.3.1
+kaggle==2.2.3
+typer>=0.15
