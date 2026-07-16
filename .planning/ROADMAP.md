@@ -40,8 +40,8 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 01-02-PLAN.md — Kaggle data ingestion + one-time setup checkpoint (DATA-01)
-- [ ] 01-04-PLAN.md — Feature builder (calendar/lag/rolling) + chronological split (FEAT-01, FEAT-02)
+- [x] 01-02-PLAN.md — Kaggle data ingestion + one-time setup checkpoint (DATA-01)
+- [x] 01-04-PLAN.md — Feature builder (calendar/lag/rolling) + chronological split (FEAT-01, FEAT-02)
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
@@ -98,7 +98,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Scaffold, Data Ingestion & Feature Engineering | 1/5 | In Progress|  |
+| 1. Scaffold, Data Ingestion & Feature Engineering | 3/5 | In Progress|  |
 | 2. Baseline & XGBoost Models with Walk-Forward Validation | 0/TBD | Not started | - |
 | 3. Evaluation Report, Testing & CI | 0/TBD | Not started | - |
 | 4. Dashboard, Deployment & Documentation | 0/TBD | Not started | - |
