@@ -1,9 +1,9 @@
 """Tests for calendar/lag/rolling feature construction (FEAT-01)."""
 
 import pandas as pd
-from forecasting.features.build_features import build_features
 
 from forecasting.config import load_config
+from forecasting.features.build_features import build_features
 
 
 def _sample_df() -> pd.DataFrame:

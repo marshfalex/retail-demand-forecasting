@@ -1,9 +1,9 @@
 """Tests for the single chronological split owner (FEAT-02)."""
 
 import pandas as pd
-from forecasting.features.split import train_val_holdout_split
 
 from forecasting.config import load_config
+from forecasting.features.split import train_val_holdout_split
 
 
 def _sample_df() -> pd.DataFrame:
