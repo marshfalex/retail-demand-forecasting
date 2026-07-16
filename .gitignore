@@ -1,5 +1,6 @@
 # Credentials
 kaggle.json
+access_token
 .kaggle/
 
 # Data (raw and interim are gitignored; data/processed/ is tracked)
