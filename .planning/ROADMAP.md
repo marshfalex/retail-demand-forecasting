@@ -13,7 +13,7 @@ The project moves in strict pipeline dependency order: first a clean, leakage-sa
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Scaffold, Data Ingestion & Feature Engineering** - Raw Kaggle data becomes a typed, leakage-tested, feature-engineered foundation inside a linted, pre-commit-enforced package
+- [x] **Phase 1: Scaffold, Data Ingestion & Feature Engineering** - Raw Kaggle data becomes a typed, leakage-tested, feature-engineered foundation inside a linted, pre-commit-enforced package (completed 2026-07-16)
 - [ ] **Phase 2: Baseline & XGBoost Models with Walk-Forward Validation** - A seasonal-naive baseline and an XGBoost model are trained and scored identically under leakage-safe temporal CV
 - [ ] **Phase 3: Evaluation Report, Testing & CI** - One command runs the full pipeline end-to-end, producing a tested, CI-verified evaluation report with artifacts sized for the dashboard
 - [ ] **Phase 4: Dashboard, Deployment & Documentation** - A recruiter can open a live, filterable dashboard and a README that states the headline result and how to reproduce it
@@ -45,8 +45,8 @@ Plans:
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 01-03-PLAN.md — pandera schema + clean stage to typed interim parquet (DATA-02)
-- [ ] 01-05-PLAN.md — Synthetic-fixture leakage & split tests (FEAT-03)
+- [x] 01-03-PLAN.md — pandera schema + clean stage to typed interim parquet (DATA-02)
+- [x] 01-05-PLAN.md — Synthetic-fixture leakage & split tests (FEAT-03)
 
 ### Phase 2: Baseline & XGBoost Models with Walk-Forward Validation
 
@@ -98,7 +98,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Scaffold, Data Ingestion & Feature Engineering | 3/5 | In Progress|  |
+| 1. Scaffold, Data Ingestion & Feature Engineering | 5/5 | Complete   | 2026-07-16 |
 | 2. Baseline & XGBoost Models with Walk-Forward Validation | 0/TBD | Not started | - |
 | 3. Evaluation Report, Testing & CI | 0/TBD | Not started | - |
 | 4. Dashboard, Deployment & Documentation | 0/TBD | Not started | - |
