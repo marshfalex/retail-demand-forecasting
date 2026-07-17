@@ -60,7 +60,20 @@ Plans:
   3. Baseline and XGBoost are evaluated on identical holdout rows/dates, so any accuracy difference is attributable to the model, not the evaluation protocol.
   4. The trained XGBoost model is serialized with native `save_model()` JSON (not pickle) and reloads correctly.
 
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+**Wave 1**
+
+- [ ] 02-01-PLAN.md — Add xgboost/scikit-learn deps, extend Config + config.yaml (cv/model/artifacts), WAPE+RMSE metrics helper, shared package skeletons + long fixture (MODL-02, MODL-03)
+
+**Wave 2** *(blocked on Wave 1 completion; 02-02 and 02-03 run in parallel)*
+
+- [ ] 02-02-PLAN.md — Seasonal-naive baseline: lag_7 (headline) + lag_364 (secondary) on interim data + tests (MODL-01)
+- [ ] 02-03-PLAN.md — XGBoost: fixed-categorical prep, TimeSeriesSplit walk-forward CV, RandomizedSearchCV light tuning, native JSON save/load + tests (MODL-02, MODL-04)
+
+**Wave 3** *(blocked on Wave 2 completion)*
+
+- [ ] 02-04-PLAN.md — Orchestration: materialize data, D-05 validation gate, identical-row holdout scoring + predictions artifact + tests (MODL-03)
 
 ### Phase 3: Evaluation Report, Testing & CI
 
@@ -99,6 +112,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Scaffold, Data Ingestion & Feature Engineering | 5/5 | Complete   | 2026-07-16 |
-| 2. Baseline & XGBoost Models with Walk-Forward Validation | 0/TBD | Not started | - |
+| 2. Baseline & XGBoost Models with Walk-Forward Validation | 0/4 | Not started | - |
 | 3. Evaluation Report, Testing & CI | 0/TBD | Not started | - |
 | 4. Dashboard, Deployment & Documentation | 0/TBD | Not started | - |
