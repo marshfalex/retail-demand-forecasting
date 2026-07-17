@@ -12,11 +12,11 @@ A recruiter or hiring manager can click a live demo link (or watch a screen reco
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] Data pipeline: clean and feature-engineer the Kaggle Store Item Demand Forecasting Challenge dataset — Validated in Phase 1: Scaffold, Data Ingestion & Feature Engineering (ingest → pandera-validated interim parquet → leakage-tested calendar/lag/rolling features; verified end-to-end on the real 913K-row dataset)
+- [x] Linting/formatting: ruff + pre-commit — Validated in Phase 1 (ruff check/format enforced via installed pre-commit hook, pinned v0.15.21)
 
 ### Active
 
-- [ ] Data pipeline: clean and feature-engineer the Kaggle Store Item Demand Forecasting Challenge dataset (Walmart Recruiting Store Sales Forecasting as fallback)
 - [ ] Seasonal-naive baseline model (predict same period last year/week)
 - [ ] XGBoost model compared against baseline with proper time-series validation (no leakage; RMSE/MAE/MAPE)
 - [ ] Evaluation report with error-analysis plots
@@ -24,7 +24,6 @@ A recruiter or hiring manager can click a live demo link (or watch a screen reco
 - [ ] Deployed to Streamlit Community Cloud (live URL) in addition to running locally
 - [ ] Reproducible pipeline CLI: raw data → trained model → report in one command
 - [ ] Unit tests on pipeline functions + GitHub Actions CI with badge on README
-- [ ] Linting/formatting: ruff + pre-commit
 - [ ] README stating the measurable result and how to reproduce it
 
 ### Out of Scope
@@ -55,7 +54,7 @@ A recruiter or hiring manager can click a live demo link (or watch a screen reco
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Kaggle Store Item Demand dataset (Walmart as fallback) | Clean daily data, 10 stores × 50 items — ideal for store/item dashboard filters | — Pending |
+| Kaggle Store Item Demand dataset (Walmart as fallback) | Clean daily data, 10 stores × 50 items — ideal for store/item dashboard filters | ✓ Good — fetched, schema-validated, and feature-engineered in Phase 1; bounds matched assumptions exactly |
 | Seasonal-naive baseline | Standard, honest baseline for retail demand; easy to explain in interviews | — Pending |
 | XGBoost as the single ML model | Strong tabular performer; keeps the comparison story simple within 2 weeks | — Pending |
 | Deploy to Streamlit Community Cloud + run locally | Clickable live link on resume beats recording alone; free | — Pending |
@@ -80,4 +79,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-07-15 after initialization*
+*Last updated: 2026-07-16 after Phase 1 completion (scaffold, data ingestion & feature engineering — verified 21/21 must-haves)*
