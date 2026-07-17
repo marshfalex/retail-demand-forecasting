@@ -24,6 +24,15 @@ class Config:
     validation_end: date
     holdout_start: date
     holdout_end: date
+    models_dir: Path
+    cv_n_splits: int
+    cv_test_window_days: int
+    cv_gap: int
+    model_early_stopping_rounds: int
+    model_eval_metric: str
+    model_n_iter: int
+    model_random_state: int
+    model_param_distributions: dict
 
 
 def load_config(path: str = "config.yaml") -> Config:
@@ -40,4 +49,13 @@ def load_config(path: str = "config.yaml") -> Config:
         validation_end=date.fromisoformat(raw["split"]["validation_end"]),
         holdout_start=date.fromisoformat(raw["split"]["holdout_start"]),
         holdout_end=date.fromisoformat(raw["split"]["holdout_end"]),
+        models_dir=Path(raw["artifacts"]["models_dir"]),
+        cv_n_splits=raw["cv"]["n_splits"],
+        cv_test_window_days=raw["cv"]["test_window_days"],
+        cv_gap=raw["cv"]["gap"],
+        model_early_stopping_rounds=raw["model"]["early_stopping_rounds"],
+        model_eval_metric=raw["model"]["eval_metric"],
+        model_n_iter=raw["model"]["n_iter"],
+        model_random_state=raw["model"]["random_state"],
+        model_param_distributions=raw["model"]["param_distributions"],
     )
