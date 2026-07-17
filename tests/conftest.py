@@ -20,6 +20,7 @@ from forecasting.features.build_features import (
 )
 
 N_ROWS_PER_SERIES = 400
+N_ROWS_PER_LONG_SERIES = 800
 
 
 @pytest.fixture
@@ -35,6 +36,26 @@ def synthetic_sales_df() -> pd.DataFrame:
     trivially reproducible in assertions.
     """
     dates = pd.date_range("2013-01-01", periods=N_ROWS_PER_SERIES, freq="D")
+    rows = []
+    for store, item, base in [(1, 1, 100), (2, 5, 500)]:
+        for i, d in enumerate(dates):
+            rows.append({"date": d, "store": store, "item": item, "sales": base + i})
+    return pd.DataFrame(rows)
+
+
+@pytest.fixture
+def synthetic_sales_long_df() -> pd.DataFrame:
+    """Two `(store, item)` series with >= 730 consecutive daily rows each.
+
+    Long enough (800 rows/series) that `lag_364` is non-NaN mid-series and a
+    small `TimeSeriesSplit` yields multiple folds — needed by Phase 2's
+    baseline/XGBoost/CV tests (Wave 2). Same deterministic-ramp, disjoint-
+    value-band construction as `synthetic_sales_df`, just longer.
+
+    - (store=1, item=1): sales in the 100s band (100..899)
+    - (store=2, item=5): sales in the 500s band (500..1299)
+    """
+    dates = pd.date_range("2013-01-01", periods=N_ROWS_PER_LONG_SERIES, freq="D")
     rows = []
     for store, item, base in [(1, 1, 100), (2, 5, 500)]:
         for i, d in enumerate(dates):
