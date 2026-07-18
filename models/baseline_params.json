@@ -1,0 +1,8 @@
+{
+  "headline_baseline": "lag_7",
+  "secondary_baseline": "lag_364",
+  "lags": [
+    7,
+    364
+  ]
+}
