@@ -7,9 +7,9 @@ test_baseline.py's plain-function, deterministic-fixture style.
 from __future__ import annotations
 
 import pandas as pd
-from forecasting.evaluation.report import compute_holdout_metrics
 
 from forecasting.evaluation.metrics import wape
+from forecasting.evaluation.report import compute_holdout_metrics
 
 
 def _synthetic_predictions() -> pd.DataFrame:
