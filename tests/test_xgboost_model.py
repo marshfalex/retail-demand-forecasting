@@ -7,6 +7,9 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 import pytest
+from sklearn.model_selection import TimeSeriesSplit
+
+from forecasting.config import load_config
 from forecasting.models.xgboost_model import (
     ITEM_DTYPE,
     STORE_DTYPE,
@@ -16,9 +19,6 @@ from forecasting.models.xgboost_model import (
     save_xgboost,
     train_xgboost,
 )
-from sklearn.model_selection import TimeSeriesSplit
-
-from forecasting.config import load_config
 
 
 def _dense_panel(n_dates: int, n_series: int) -> pd.DataFrame:
