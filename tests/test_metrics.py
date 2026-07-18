@@ -3,8 +3,9 @@
 import math
 
 import pytest
-from forecasting.evaluation.metrics import rmse, wape
 from sklearn.metrics import root_mean_squared_error
+
+from forecasting.evaluation.metrics import rmse, wape
 
 
 def test_wape_correctness():
