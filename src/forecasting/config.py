@@ -25,6 +25,9 @@ class Config:
     holdout_start: date
     holdout_end: date
     models_dir: Path
+    reports_dir: Path
+    figures_dir: Path
+    mape_floor: float
     cv_n_splits: int
     cv_test_window_days: int
     cv_gap: int
@@ -50,6 +53,9 @@ def load_config(path: str = "config.yaml") -> Config:
         holdout_start=date.fromisoformat(raw["split"]["holdout_start"]),
         holdout_end=date.fromisoformat(raw["split"]["holdout_end"]),
         models_dir=Path(raw["artifacts"]["models_dir"]),
+        reports_dir=Path(raw["reports"]["reports_dir"]),
+        figures_dir=Path(raw["reports"]["figures_dir"]),
+        mape_floor=raw["reports"]["mape_floor"],
         cv_n_splits=raw["cv"]["n_splits"],
         cv_test_window_days=raw["cv"]["test_window_days"],
         cv_gap=raw["cv"]["gap"],
