@@ -17,6 +17,11 @@ split:
 artifacts:
   models_dir: models
 
+reports:
+  reports_dir: reports
+  figures_dir: reports/figures
+  mape_floor: 1.0
+
 cv:
   n_splits: 3
   test_window_days: 90
