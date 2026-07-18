@@ -116,18 +116,18 @@ def score_holdout(
 
     predictions = pd.DataFrame(
         {
-            "date": merged["date"].to_numpy(),
             "store": merged["store"].to_numpy(),
             "item": merged["item"].to_numpy(),
+            "date": merged["date"].to_numpy(),
             "actual": merged["sales"].to_numpy(),
-            "baseline_lag7_pred": merged["baseline_lag7_pred"].to_numpy(),
-            "baseline_lag364_pred": merged["baseline_lag364_pred"].to_numpy(),
-            "xgboost_pred": xgboost_pred,
+            "pred_baseline_lag7": merged["baseline_lag7_pred"].to_numpy(),
+            "pred_baseline_lag364": merged["baseline_lag364_pred"].to_numpy(),
+            "pred_xgboost": xgboost_pred,
         }
     )
 
     cfg.processed_dir.mkdir(parents=True, exist_ok=True)
-    predictions.to_parquet(cfg.processed_dir / "holdout_predictions.parquet", index=False)
+    predictions.to_parquet(cfg.processed_dir / "predictions.parquet", index=False)
     return predictions
 
 
@@ -206,11 +206,11 @@ def train_and_evaluate(cfg: Config) -> dict:
 
     predictions = score_holdout(cfg, model, holdout_features, holdout_baseline)
 
-    baseline_lag7_wape = wape(predictions["actual"], predictions["baseline_lag7_pred"])
-    baseline_lag364_wape = wape(predictions["actual"], predictions["baseline_lag364_pred"])
-    xgboost_wape = wape(predictions["actual"], predictions["xgboost_pred"])
-    baseline_lag7_rmse = rmse(predictions["actual"], predictions["baseline_lag7_pred"])
-    xgboost_rmse = rmse(predictions["actual"], predictions["xgboost_pred"])
+    baseline_lag7_wape = wape(predictions["actual"], predictions["pred_baseline_lag7"])
+    baseline_lag364_wape = wape(predictions["actual"], predictions["pred_baseline_lag364"])
+    xgboost_wape = wape(predictions["actual"], predictions["pred_xgboost"])
+    baseline_lag7_rmse = rmse(predictions["actual"], predictions["pred_baseline_lag7"])
+    xgboost_rmse = rmse(predictions["actual"], predictions["pred_xgboost"])
     headline_improvement_pct = compute_headline_improvement(baseline_lag7_wape, xgboost_wape)
 
     logger.info(

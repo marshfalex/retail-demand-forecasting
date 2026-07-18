@@ -6,7 +6,7 @@ access_token
 # Data (raw and interim are gitignored; data/processed/ is tracked except
 # the full training feature matrix, which is a large regenerable
 # intermediate artifact -- only small tidy artifacts like
-# holdout_predictions.parquet are committed)
+# predictions.parquet are committed)
 data/raw/
 data/interim/
 data/processed/features.parquet
