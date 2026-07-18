@@ -100,3 +100,9 @@ None - no external service configuration required.
 ---
 *Phase: 03-evaluation-report-testing-ci*
 *Completed: 2026-07-18*
+
+## Self-Check: PASSED
+
+All modified files and all commit hashes verified present (pyproject.toml, config.yaml,
+src/forecasting/config.py, src/forecasting/evaluation/metrics.py, tests/test_metrics.py,
+03-01-SUMMARY.md; commits 08df4ea, d55aa3e, 98481b4, d9c7a5b, 1efcd89).
