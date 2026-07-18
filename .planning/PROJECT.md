@@ -14,11 +14,12 @@ A recruiter or hiring manager can click a live demo link (or watch a screen reco
 
 - [x] Data pipeline: clean and feature-engineer the Kaggle Store Item Demand Forecasting Challenge dataset — Validated in Phase 1: Scaffold, Data Ingestion & Feature Engineering (ingest → pandera-validated interim parquet → leakage-tested calendar/lag/rolling features; verified end-to-end on the real 913K-row dataset)
 - [x] Linting/formatting: ruff + pre-commit — Validated in Phase 1 (ruff check/format enforced via installed pre-commit hook, pinned v0.15.21)
+- [x] Seasonal-naive baseline model (predict same period last year/week) — Validated in Phase 2: lag_7 (headline) + lag_364 (weekday-aligned yearly) lookups covering every (store, item) series with zero NaN
+- [x] XGBoost model compared against baseline with proper time-series validation (no leakage; WAPE/RMSE) — Validated in Phase 2: TimeSeriesSplit walk-forward CV + fixed Jul–Sep 2017 validation block, identical-row holdout scoring; headline result: XGBoost improves WAPE 34.7% over the lag_7 seasonal-naive baseline on the 3-month holdout
 
 ### Active
 
-- [ ] Seasonal-naive baseline model (predict same period last year/week)
-- [ ] XGBoost model compared against baseline with proper time-series validation (no leakage; RMSE/MAE/MAPE)
+
 - [ ] Evaluation report with error-analysis plots
 - [ ] Streamlit dashboard: actual vs. predicted demand with store/item filters
 - [ ] Deployed to Streamlit Community Cloud (live URL) in addition to running locally
@@ -79,4 +80,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-07-16 after Phase 1 completion (scaffold, data ingestion & feature engineering — verified 21/21 must-haves)*
+*Last updated: 2026-07-18 after Phase 2 completion (baseline & XGBoost models with walk-forward validation — verified 4/4 must-haves; headline: XGBoost −34.7% WAPE vs seasonal-naive on holdout)*
