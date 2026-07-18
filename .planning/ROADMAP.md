@@ -87,7 +87,24 @@ Plans:
   3. The pipeline writes `predictions.parquet` and `metrics.json` artifacts sized appropriately for committing to git and loading in the dashboard.
   4. A pytest suite covering pipeline functions runs against synthetic fixtures (no Kaggle data needed) and passes automatically in GitHub Actions CI (ruff + pytest) on every push, with the result shown via a README badge.
 
-**Plans**: TBD
+**Plans**: 5 plans
+Plans:
+**Wave 1**
+
+- [ ] 03-01-PLAN.md — Add matplotlib/seaborn deps, extend Config + config.yaml (reports paths, MAPE floor), add mae()/mape_floor_guarded() metrics + tests (EVAL-01)
+- [ ] 03-02-PLAN.md — Migrate score_holdout to the D-04 wide predictions.parquet contract + column-lock tests (EVAL-04)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 03-03-PLAN.md — report.py: metrics.json (RMSE/MAE/WAPE/floor-MAPE for all models) + four PNG plots + synthetic-fixture tests (EVAL-01, EVAL-02, EVAL-03, EVAL-04, REPO-02)
+
+**Wave 3** *(blocked on Wave 2 completion)*
+
+- [ ] 03-04-PLAN.md — render.py evaluation.md + unified Typer cli.py (ingest/features/train/report/run) + __main__.py + console script + tests (REPO-01, EVAL-02, REPO-02)
+
+**Wave 4** *(blocked on Wave 3 completion)*
+
+- [ ] 03-05-PLAN.md — GitHub Actions ci.yml (ruff + pytest) + README badge + green-badge human-verify (REPO-03)
 
 ### Phase 4: Dashboard, Deployment & Documentation
 
@@ -113,5 +130,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Scaffold, Data Ingestion & Feature Engineering | 5/5 | Complete   | 2026-07-16 |
 | 2. Baseline & XGBoost Models with Walk-Forward Validation | 4/4 | Complete   | 2026-07-18 |
-| 3. Evaluation Report, Testing & CI | 0/TBD | Not started | - |
+| 3. Evaluation Report, Testing & CI | 0/5 | Not started | - |
 | 4. Dashboard, Deployment & Documentation | 0/TBD | Not started | - |
