@@ -96,7 +96,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 03-03-PLAN.md — report.py: metrics.json (RMSE/MAE/WAPE/floor-MAPE for all models) + four PNG plots + synthetic-fixture tests (EVAL-01, EVAL-02, EVAL-03, EVAL-04, REPO-02)
+- [x] 03-03-PLAN.md — report.py: metrics.json (RMSE/MAE/WAPE/floor-MAPE for all models) + four PNG plots + synthetic-fixture tests (EVAL-01, EVAL-02, EVAL-03, EVAL-04, REPO-02)
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
@@ -130,5 +130,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Scaffold, Data Ingestion & Feature Engineering | 5/5 | Complete   | 2026-07-16 |
 | 2. Baseline & XGBoost Models with Walk-Forward Validation | 4/4 | Complete   | 2026-07-18 |
-| 3. Evaluation Report, Testing & CI | 2/5 | In Progress|  |
+| 3. Evaluation Report, Testing & CI | 3/5 | In Progress|  |
 | 4. Dashboard, Deployment & Documentation | 0/TBD | Not started | - |
