@@ -91,8 +91,8 @@ Plans:
 Plans:
 **Wave 1**
 
-- [ ] 03-01-PLAN.md — Add matplotlib/seaborn deps, extend Config + config.yaml (reports paths, MAPE floor), add mae()/mape_floor_guarded() metrics + tests (EVAL-01)
-- [ ] 03-02-PLAN.md — Migrate score_holdout to the D-04 wide predictions.parquet contract + column-lock tests (EVAL-04)
+- [x] 03-01-PLAN.md — Add matplotlib/seaborn deps, extend Config + config.yaml (reports paths, MAPE floor), add mae()/mape_floor_guarded() metrics + tests (EVAL-01)
+- [x] 03-02-PLAN.md — Migrate score_holdout to the D-04 wide predictions.parquet contract + column-lock tests (EVAL-04)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -130,5 +130,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Scaffold, Data Ingestion & Feature Engineering | 5/5 | Complete   | 2026-07-16 |
 | 2. Baseline & XGBoost Models with Walk-Forward Validation | 4/4 | Complete   | 2026-07-18 |
-| 3. Evaluation Report, Testing & CI | 0/5 | Not started | - |
+| 3. Evaluation Report, Testing & CI | 2/5 | In Progress|  |
 | 4. Dashboard, Deployment & Documentation | 0/TBD | Not started | - |
