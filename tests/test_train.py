@@ -117,14 +117,23 @@ def test_score_holdout_identical_rows_produces_tidy_predictions(tmp_path, test_c
     predictions = score_holdout(cfg, _StubModel(), holdout_features, holdout_baseline)
 
     assert set(predictions.columns) == {
-        "date",
         "store",
         "item",
+        "date",
         "actual",
-        "baseline_lag7_pred",
-        "baseline_lag364_pred",
-        "xgboost_pred",
+        "pred_baseline_lag7",
+        "pred_baseline_lag364",
+        "pred_xgboost",
     }
+    assert list(predictions.columns) == [
+        "store",
+        "item",
+        "date",
+        "actual",
+        "pred_baseline_lag7",
+        "pred_baseline_lag364",
+        "pred_xgboost",
+    ]
     feature_keys = set(
         zip(
             holdout_features["date"],
@@ -146,7 +155,7 @@ def test_score_holdout_identical_rows_produces_tidy_predictions(tmp_path, test_c
     )
     assert feature_keys == baseline_keys == prediction_keys
     assert len(predictions) == len(holdout_features)
-    assert (tmp_path / "holdout_predictions.parquet").exists()
+    assert (tmp_path / "predictions.parquet").exists()
 
 
 def test_score_holdout_raises_on_mismatched_keys(tmp_path, test_config):
