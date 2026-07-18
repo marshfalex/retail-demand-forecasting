@@ -68,8 +68,8 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion; 02-02 and 02-03 run in parallel)*
 
-- [ ] 02-02-PLAN.md — Seasonal-naive baseline: lag_7 (headline) + lag_364 (secondary) on interim data + tests (MODL-01)
-- [ ] 02-03-PLAN.md — XGBoost: fixed-categorical prep, TimeSeriesSplit walk-forward CV, RandomizedSearchCV light tuning, native JSON save/load + tests (MODL-02, MODL-04)
+- [x] 02-02-PLAN.md — Seasonal-naive baseline: lag_7 (headline) + lag_364 (secondary) on interim data + tests (MODL-01)
+- [x] 02-03-PLAN.md — XGBoost: fixed-categorical prep, TimeSeriesSplit walk-forward CV, RandomizedSearchCV light tuning, native JSON save/load + tests (MODL-02, MODL-04)
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
@@ -112,6 +112,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Scaffold, Data Ingestion & Feature Engineering | 5/5 | Complete   | 2026-07-16 |
-| 2. Baseline & XGBoost Models with Walk-Forward Validation | 1/4 | In Progress|  |
+| 2. Baseline & XGBoost Models with Walk-Forward Validation | 3/4 | In Progress|  |
 | 3. Evaluation Report, Testing & CI | 0/TBD | Not started | - |
 | 4. Dashboard, Deployment & Documentation | 0/TBD | Not started | - |
