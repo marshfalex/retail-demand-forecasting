@@ -27,10 +27,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Evaluation & Report
 
-- [ ] **EVAL-01**: RMSE, MAE, WAPE, and floor-guarded MAPE computed for both models on the holdout
-- [ ] **EVAL-02**: Evaluation report includes error-analysis plots (residuals, error by segment, worst-performing series)
-- [ ] **EVAL-03**: Evaluation report includes XGBoost feature-importance plot
-- [ ] **EVAL-04**: Pipeline writes `predictions.parquet` + `metrics.json` artifacts sized for git and dashboard consumption
+- [x] **EVAL-01**: RMSE, MAE, WAPE, and floor-guarded MAPE computed for both models on the holdout
+- [x] **EVAL-02**: Evaluation report includes error-analysis plots (residuals, error by segment, worst-performing series)
+- [x] **EVAL-03**: Evaluation report includes XGBoost feature-importance plot
+- [x] **EVAL-04**: Pipeline writes `predictions.parquet` + `metrics.json` artifacts sized for git and dashboard consumption
 
 ### Dashboard
 
@@ -49,7 +49,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Repo Engineering
 
 - [ ] **REPO-01**: One-command CLI runs the full pipeline: raw data → trained models → report artifacts
-- [ ] **REPO-02**: pytest suite covers pipeline functions using synthetic fixtures (CI needs no Kaggle data)
+- [x] **REPO-02**: pytest suite covers pipeline functions using synthetic fixtures (CI needs no Kaggle data)
 - [ ] **REPO-03**: GitHub Actions CI runs ruff + pytest on push; badge on README
 - [x] **REPO-04**: ruff + pre-commit configured for lint/format
 
@@ -103,12 +103,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MODL-02 | Phase 2 | Complete |
 | MODL-03 | Phase 2 | Complete |
 | MODL-04 | Phase 2 | Complete |
-| EVAL-01 | Phase 3 | Pending |
-| EVAL-02 | Phase 3 | Pending |
-| EVAL-03 | Phase 3 | Pending |
-| EVAL-04 | Phase 3 | Pending |
+| EVAL-01 | Phase 3 | Complete |
+| EVAL-02 | Phase 3 | Complete |
+| EVAL-03 | Phase 3 | Complete |
+| EVAL-04 | Phase 3 | Complete |
 | REPO-01 | Phase 3 | Pending |
-| REPO-02 | Phase 3 | Pending |
+| REPO-02 | Phase 3 | Complete |
 | REPO-03 | Phase 3 | Pending |
 | DASH-01 | Phase 4 | Pending |
 | DASH-02 | Phase 4 | Pending |
