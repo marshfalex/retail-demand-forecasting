@@ -9,21 +9,21 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Data Pipeline
 
-- [ ] **DATA-01**: User can fetch the Kaggle Store Item Demand dataset via one documented command (one-time Kaggle auth/rule-acceptance documented); `kaggle.json` and raw data are gitignored
-- [ ] **DATA-02**: Cleaning stage validates schema and converts raw CSV to typed interim parquet
+- [x] **DATA-01**: User can fetch the Kaggle Store Item Demand dataset via one documented command (one-time Kaggle auth/rule-acceptance documented); `kaggle.json` and raw data are gitignored
+- [x] **DATA-02**: Cleaning stage validates schema and converts raw CSV to typed interim parquet
 
 ### Feature Engineering
 
-- [ ] **FEAT-01**: Pipeline generates calendar, lag (1/7/14/28/365), and rolling-window features computed per (store, item) group with shift-before-rolling
-- [ ] **FEAT-02**: A single chronological split function owns train/validation/holdout cutoffs and is reused by every model
-- [ ] **FEAT-03**: Unit tests on synthetic fixtures prove no cross-series or future leakage in feature generation
+- [x] **FEAT-01**: Pipeline generates calendar, lag (1/7/14/28/365), and rolling-window features computed per (store, item) group with shift-before-rolling
+- [x] **FEAT-02**: A single chronological split function owns train/validation/holdout cutoffs and is reused by every model
+- [x] **FEAT-03**: Unit tests on synthetic fixtures prove no cross-series or future leakage in feature generation
 
 ### Models & Validation
 
-- [ ] **MODL-01**: Seasonal-naive baseline produces forecasts for every (store, item) series
-- [ ] **MODL-02**: XGBoost model trains with walk-forward validation (`TimeSeriesSplit`), light tuning only
-- [ ] **MODL-03**: Baseline and XGBoost are evaluated on identical holdout rows/dates
-- [ ] **MODL-04**: XGBoost model serialized with native `save_model()` JSON (not pickle)
+- [x] **MODL-01**: Seasonal-naive baseline produces forecasts for every (store, item) series
+- [x] **MODL-02**: XGBoost model trains with walk-forward validation (`TimeSeriesSplit`), light tuning only
+- [x] **MODL-03**: Baseline and XGBoost are evaluated on identical holdout rows/dates
+- [x] **MODL-04**: XGBoost model serialized with native `save_model()` JSON (not pickle)
 
 ### Evaluation & Report
 
@@ -51,7 +51,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **REPO-01**: One-command CLI runs the full pipeline: raw data → trained models → report artifacts
 - [ ] **REPO-02**: pytest suite covers pipeline functions using synthetic fixtures (CI needs no Kaggle data)
 - [ ] **REPO-03**: GitHub Actions CI runs ruff + pytest on push; badge on README
-- [ ] **REPO-04**: ruff + pre-commit configured for lint/format
+- [x] **REPO-04**: ruff + pre-commit configured for lint/format
 
 ### Documentation
 
@@ -93,16 +93,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DATA-01 | Phase 1 | Pending |
-| DATA-02 | Phase 1 | Pending |
-| FEAT-01 | Phase 1 | Pending |
-| FEAT-02 | Phase 1 | Pending |
-| FEAT-03 | Phase 1 | Pending |
-| REPO-04 | Phase 1 | Pending |
-| MODL-01 | Phase 2 | Pending |
-| MODL-02 | Phase 2 | Pending |
-| MODL-03 | Phase 2 | Pending |
-| MODL-04 | Phase 2 | Pending |
+| DATA-01 | Phase 1 | Complete |
+| DATA-02 | Phase 1 | Complete |
+| FEAT-01 | Phase 1 | Complete |
+| FEAT-02 | Phase 1 | Complete |
+| FEAT-03 | Phase 1 | Complete |
+| REPO-04 | Phase 1 | Complete |
+| MODL-01 | Phase 2 | Complete |
+| MODL-02 | Phase 2 | Complete |
+| MODL-03 | Phase 2 | Complete |
+| MODL-04 | Phase 2 | Complete |
 | EVAL-01 | Phase 3 | Pending |
 | EVAL-02 | Phase 3 | Pending |
 | EVAL-03 | Phase 3 | Pending |
