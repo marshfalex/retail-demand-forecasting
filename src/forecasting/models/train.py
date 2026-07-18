@@ -1,5 +1,5 @@
-"""Phase orchestration: baseline + XGBoost training and the D-05 validation
-gate (MODL-03).
+"""Phase orchestration: baseline + XGBoost training, the D-05 validation
+gate, and identical-row holdout scoring (MODL-03).
 
 `train.py` is the single orchestration path: it materializes
 `data/interim/` and `data/processed/features.parquet` if either is missing,
@@ -16,10 +16,11 @@ import logging
 
 import pandas as pd
 import typer
+from xgboost import XGBRegressor
 
 from forecasting.config import Config, load_config
 from forecasting.data import clean
-from forecasting.evaluation.metrics import wape
+from forecasting.evaluation.metrics import rmse, wape
 from forecasting.features import build_features
 from forecasting.features.split import train_val_holdout_split
 from forecasting.models import baseline
@@ -85,13 +86,69 @@ GATE_FAILURE_MESSAGE = (
 )
 
 
-def train_and_evaluate(cfg: Config) -> dict:
-    """Materialize data, train both models, and run the D-05 gate.
+def score_holdout(
+    cfg: Config,
+    model: XGBRegressor,
+    holdout_features: pd.DataFrame,
+    holdout_baseline: pd.DataFrame,
+) -> pd.DataFrame:
+    """Score both models on the identical Oct-Dec 2017 holdout row set
+    (MODL-03, D-01) and write a tidy predictions artifact for Phase 3.
 
-    Returns a dict with the gate results, the fitted model, and the holdout
-    partitions needed for holdout scoring. Raises `RuntimeError` (without
-    ever reading the holdout partition for scoring) if XGBoost fails to beat
-    the best naive baseline on the validation block.
+    Invoked only after the D-05 validation gate has passed.
+    """
+    baseline_renamed = holdout_baseline[["date", "store", "item", "lag_7", "lag_364"]].rename(
+        columns={"lag_7": "baseline_lag7_pred", "lag_364": "baseline_lag364_pred"}
+    )
+    merged = holdout_features.merge(baseline_renamed, on=["date", "store", "item"], how="inner")
+
+    if len(merged) != len(holdout_features) or len(merged) != len(holdout_baseline):
+        raise RuntimeError(
+            "MODL-03 violation: baseline and XGBoost holdout predictions do not "
+            "cover identical (store, item, date) rows -- cannot produce a fair "
+            "holdout comparison "
+            f"({len(merged)} matched, {len(holdout_features)} feature rows, "
+            f"{len(holdout_baseline)} baseline rows)."
+        )
+
+    X_cols = _feature_columns(holdout_features)
+    xgboost_pred = model.predict(prepare_categorical(merged[X_cols]))
+
+    predictions = pd.DataFrame(
+        {
+            "date": merged["date"].to_numpy(),
+            "store": merged["store"].to_numpy(),
+            "item": merged["item"].to_numpy(),
+            "actual": merged["sales"].to_numpy(),
+            "baseline_lag7_pred": merged["baseline_lag7_pred"].to_numpy(),
+            "baseline_lag364_pred": merged["baseline_lag364_pred"].to_numpy(),
+            "xgboost_pred": xgboost_pred,
+        }
+    )
+
+    cfg.processed_dir.mkdir(parents=True, exist_ok=True)
+    predictions.to_parquet(cfg.processed_dir / "holdout_predictions.parquet", index=False)
+    return predictions
+
+
+def compute_headline_improvement(baseline_lag7_wape: float, xgboost_wape: float) -> float:
+    """D-04: the headline % improvement is computed against the lag_7
+    baseline specifically -- never `best_naive` (D-05's sanity-check
+    denominator) and never lag_364, even though lag_364 can be marginally
+    stronger than lag_7 on this dataset (RESEARCH Open Question 1).
+    """
+    return (baseline_lag7_wape - xgboost_wape) / baseline_lag7_wape * 100
+
+
+def train_and_evaluate(cfg: Config) -> dict:
+    """Materialize data, train both models, run the D-05 gate, and (only if
+    it passes) score both models on identical holdout rows (MODL-03).
+
+    Returns a dict with the gate results, the fitted model, the holdout
+    predictions DataFrame, and the D-04 headline % improvement. Raises
+    `RuntimeError` (without ever reading the holdout partition for scoring)
+    if XGBoost fails to beat the best naive baseline on the validation
+    block.
     """
     ensure_artifacts(cfg)
     baseline.run(cfg)  # writes models/baseline_params.json (MODL-01)
@@ -147,17 +204,42 @@ def train_and_evaluate(cfg: Config) -> dict:
 
     save_xgboost(model, cfg)
 
+    predictions = score_holdout(cfg, model, holdout_features, holdout_baseline)
+
+    baseline_lag7_wape = wape(predictions["actual"], predictions["baseline_lag7_pred"])
+    baseline_lag364_wape = wape(predictions["actual"], predictions["baseline_lag364_pred"])
+    xgboost_wape = wape(predictions["actual"], predictions["xgboost_pred"])
+    baseline_lag7_rmse = rmse(predictions["actual"], predictions["baseline_lag7_pred"])
+    xgboost_rmse = rmse(predictions["actual"], predictions["xgboost_pred"])
+    headline_improvement_pct = compute_headline_improvement(baseline_lag7_wape, xgboost_wape)
+
+    logger.info(
+        "Holdout WAPE -- lag_7: %.4f, lag_364: %.4f, xgboost: %.4f "
+        "(RMSE lag_7: %.4f, xgboost: %.4f), headline improvement: %.1f%%",
+        baseline_lag7_wape,
+        baseline_lag364_wape,
+        xgboost_wape,
+        baseline_lag7_rmse,
+        xgboost_rmse,
+        headline_improvement_pct,
+    )
+
     return {
         "gate_results": gate_results,
         "model": model,
-        "holdout_features": holdout_features,
-        "holdout_baseline": holdout_baseline,
+        "predictions": predictions,
+        "baseline_lag7_wape": baseline_lag7_wape,
+        "baseline_lag364_wape": baseline_lag364_wape,
+        "xgboost_wape": xgboost_wape,
+        "headline_improvement_pct": headline_improvement_pct,
     }
 
 
 @app.command()
 def train() -> None:
-    """Materialize data, train baseline + XGBoost, and run the D-05 gate."""
+    """Materialize data, train baseline + XGBoost, run the D-05 gate, and
+    score both models on the identical holdout row set.
+    """
     cfg = load_config()
     try:
         results = train_and_evaluate(cfg)
@@ -170,6 +252,16 @@ def train() -> None:
     typer.echo(f"  lag_7:   {gate['lag_7_wape']:.4f}")
     typer.echo(f"  lag_364: {gate['lag_364_wape']:.4f}")
     typer.echo(f"  xgboost: {gate['xgboost_wape']:.4f}")
+    typer.echo(
+        "Holdout WAPE -- lag_7: "
+        f"{results['baseline_lag7_wape']:.4f}, lag_364: {results['baseline_lag364_wape']:.4f}, "
+        f"xgboost: {results['xgboost_wape']:.4f}"
+    )
+    typer.echo(
+        "XGBoost improves next-day demand forecast WAPE by "
+        f"{results['headline_improvement_pct']:.1f}% over a seasonal-naive (lag_7) "
+        "baseline on a 3-month holdout."
+    )
 
 
 if __name__ == "__main__":
