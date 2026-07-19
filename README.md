@@ -2,6 +2,8 @@
 
 An end-to-end retail demand forecasting pipeline — Kaggle data to a deployed XGBoost vs. seasonal-naive Streamlit dashboard.
 
+![CI](https://github.com/marshfalex/retail-demand-forecasting/actions/workflows/ci.yml/badge.svg)
+
 ## Setup
 
 1. Create and activate a Python 3.12 virtual environment, then install the project (editable) with dev dependencies:
