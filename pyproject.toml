@@ -21,6 +21,9 @@ dependencies = [
     "seaborn>=0.13",
 ]
 
+[project.scripts]
+forecast = "forecasting.cli:app"
+
 [project.optional-dependencies]
 dev = [
     "ruff==0.15.21",
