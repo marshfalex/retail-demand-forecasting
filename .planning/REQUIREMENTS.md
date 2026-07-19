@@ -48,9 +48,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Repo Engineering
 
-- [ ] **REPO-01**: One-command CLI runs the full pipeline: raw data → trained models → report artifacts
+- [x] **REPO-01**: One-command CLI runs the full pipeline: raw data → trained models → report artifacts
 - [x] **REPO-02**: pytest suite covers pipeline functions using synthetic fixtures (CI needs no Kaggle data)
-- [ ] **REPO-03**: GitHub Actions CI runs ruff + pytest on push; badge on README
+- [x] **REPO-03**: GitHub Actions CI runs ruff + pytest on push; badge on README
 - [x] **REPO-04**: ruff + pre-commit configured for lint/format
 
 ### Documentation
@@ -107,9 +107,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | EVAL-02 | Phase 3 | Complete |
 | EVAL-03 | Phase 3 | Complete |
 | EVAL-04 | Phase 3 | Complete |
-| REPO-01 | Phase 3 | Pending |
+| REPO-01 | Phase 3 | Complete |
 | REPO-02 | Phase 3 | Complete |
-| REPO-03 | Phase 3 | Pending |
+| REPO-03 | Phase 3 | Complete |
 | DASH-01 | Phase 4 | Pending |
 | DASH-02 | Phase 4 | Pending |
 | DASH-03 | Phase 4 | Pending |
