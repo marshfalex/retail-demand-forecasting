@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Scaffold, Data Ingestion & Feature Engineering** - Raw Kaggle data becomes a typed, leakage-tested, feature-engineered foundation inside a linted, pre-commit-enforced package (completed 2026-07-16)
 - [x] **Phase 2: Baseline & XGBoost Models with Walk-Forward Validation** - A seasonal-naive baseline and an XGBoost model are trained and scored identically under leakage-safe temporal CV (completed 2026-07-18)
-- [ ] **Phase 3: Evaluation Report, Testing & CI** - One command runs the full pipeline end-to-end, producing a tested, CI-verified evaluation report with artifacts sized for the dashboard
+- [x] **Phase 3: Evaluation Report, Testing & CI** - One command runs the full pipeline end-to-end, producing a tested, CI-verified evaluation report with artifacts sized for the dashboard (completed 2026-07-19)
 - [ ] **Phase 4: Dashboard, Deployment & Documentation** - A recruiter can open a live, filterable dashboard and a README that states the headline result and how to reproduce it
 
 ## Phase Details
@@ -104,7 +104,7 @@ Plans:
 
 **Wave 4** *(blocked on Wave 3 completion)*
 
-- [ ] 03-05-PLAN.md — GitHub Actions ci.yml (ruff + pytest) + README badge + green-badge human-verify (REPO-03)
+- [x] 03-05-PLAN.md — GitHub Actions ci.yml (ruff + pytest) + README badge + green-badge human-verify (REPO-03)
 
 ### Phase 4: Dashboard, Deployment & Documentation
 
@@ -130,5 +130,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Scaffold, Data Ingestion & Feature Engineering | 5/5 | Complete   | 2026-07-16 |
 | 2. Baseline & XGBoost Models with Walk-Forward Validation | 4/4 | Complete   | 2026-07-18 |
-| 3. Evaluation Report, Testing & CI | 4/5 | In Progress|  |
+| 3. Evaluation Report, Testing & CI | 5/5 | Complete   | 2026-07-19 |
 | 4. Dashboard, Deployment & Documentation | 0/TBD | Not started | - |
