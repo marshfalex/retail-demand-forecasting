@@ -100,7 +100,7 @@ Plans:
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 03-04-PLAN.md — render.py evaluation.md + unified Typer cli.py (ingest/features/train/report/run) + __main__.py + console script + tests (REPO-01, EVAL-02, REPO-02)
+- [x] 03-04-PLAN.md — render.py evaluation.md + unified Typer cli.py (ingest/features/train/report/run) + __main__.py + console script + tests (REPO-01, EVAL-02, REPO-02)
 
 **Wave 4** *(blocked on Wave 3 completion)*
 
@@ -130,5 +130,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Scaffold, Data Ingestion & Feature Engineering | 5/5 | Complete   | 2026-07-16 |
 | 2. Baseline & XGBoost Models with Walk-Forward Validation | 4/4 | Complete   | 2026-07-18 |
-| 3. Evaluation Report, Testing & CI | 3/5 | In Progress|  |
+| 3. Evaluation Report, Testing & CI | 4/5 | In Progress|  |
 | 4. Dashboard, Deployment & Documentation | 0/TBD | Not started | - |
