@@ -118,7 +118,24 @@ Plans:
   3. The dashboard runs locally with one command and is deployed to Streamlit Community Cloud at a public URL, with deployed predictions verified to match local output.
   4. The README leads with the problem, the headline % improvement result, the live demo link, and reproduce steps, includes a no-leakage methodology section, and links a screen recording of the working dashboard.
 
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+**Wave 1**
+
+- [ ] 04-01-PLAN.md — Slim requirements.txt (D-01), streamlit/plotly in pyproject, .streamlit theme, commit dashboard artifacts (DASH-06, DEPL-02)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 04-02-PLAN.md — Standalone app.py dashboard (filter/chart/cards/plots/fingerprint) + tests (DASH-01..06, DEPL-01, DEPL-02)
+
+**Wave 3** *(blocked on Wave 2 completion)*
+
+- [ ] 04-03-PLAN.md — Local smoke + push to main, human-verify Streamlit Cloud deploy, fingerprint verify, capture screenshot + recording (DEPL-02)
+
+**Wave 4** *(blocked on Wave 3 completion)*
+
+- [ ] 04-04-PLAN.md — Recruiter-first README rewrite: headline + demo link + results table + methodology (DOCS-01, DOCS-02, DOCS-03)
+
 **UI hint**: yes
 
 ## Progress
@@ -131,4 +148,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Scaffold, Data Ingestion & Feature Engineering | 5/5 | Complete   | 2026-07-16 |
 | 2. Baseline & XGBoost Models with Walk-Forward Validation | 4/4 | Complete   | 2026-07-18 |
 | 3. Evaluation Report, Testing & CI | 5/5 | Complete   | 2026-07-19 |
-| 4. Dashboard, Deployment & Documentation | 0/TBD | Not started | - |
+| 4. Dashboard, Deployment & Documentation | 0/4 | Not started | - |
