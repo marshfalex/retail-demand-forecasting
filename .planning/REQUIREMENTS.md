@@ -39,12 +39,12 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **DASH-03**: User sees headline metric cards (RMSE/MAE/WAPE + % improvement over baseline)
 - [ ] **DASH-04**: User can view error-by-segment (worst stores/items) breakdown
 - [ ] **DASH-05**: User can view feature importance in-app
-- [ ] **DASH-06**: Dashboard loads only precomputed artifacts via `st.cache_data` — no live inference or retraining
+- [x] **DASH-06**: Dashboard loads only precomputed artifacts via `st.cache_data` — no live inference or retraining
 
 ### Deployment
 
 - [ ] **DEPL-01**: Dashboard runs locally with one command
-- [ ] **DEPL-02**: Dashboard deployed to Streamlit Community Cloud at a public URL, with deployed predictions verified against local output
+- [x] **DEPL-02**: Dashboard deployed to Streamlit Community Cloud at a public URL, with deployed predictions verified against local output
 
 ### Repo Engineering
 
@@ -115,9 +115,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DASH-03 | Phase 4 | Pending |
 | DASH-04 | Phase 4 | Pending |
 | DASH-05 | Phase 4 | Pending |
-| DASH-06 | Phase 4 | Pending |
+| DASH-06 | Phase 4 | Complete |
 | DEPL-01 | Phase 4 | Pending |
-| DEPL-02 | Phase 4 | Pending |
+| DEPL-02 | Phase 4 | Complete |
 | DOCS-01 | Phase 4 | Pending |
 | DOCS-02 | Phase 4 | Pending |
 | DOCS-03 | Phase 4 | Pending |

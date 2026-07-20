@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
+status: executing
 stopped_at: Phase 4 context gathered
-last_updated: "2026-07-20T17:01:56.337Z"
-last_activity: 2026-07-20 -- Phase 04 planning complete
+last_updated: "2026-07-20T17:12:11.900Z"
+last_activity: 2026-07-20 -- Phase 04 execution started
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 18
-  completed_plans: 14
+  completed_plans: 15
   percent: 75
 ---
 
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-15)
 
 **Core value:** A recruiter or hiring manager can click a live demo link (or watch a screen recording), see actual-vs-predicted demand working, and read one measurable headline result (XGBoost's % improvement over a seasonal-naive baseline) — all backed by a clean, tested, reproducible GitHub repo.
-**Current focus:** Phase 4 — dashboard, deployment & documentation
+**Current focus:** Phase 04 — dashboard-deployment-documentation
 
 ## Current Position
 
-Phase: 4
-Plan: Not started
-Status: Ready to execute
-Last activity: 2026-07-20 -- Phase 04 planning complete
+Phase: 04 (dashboard-deployment-documentation) — EXECUTING
+Plan: 2 of 4
+Status: Executing Phase 04
+Last activity: 2026-07-20 -- Phase 04 execution started
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [████████░░] 83%
 
 ## Performance Metrics
 
@@ -53,6 +53,7 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: -
 
 *Updated after each plan completion*
+| Phase 04 P01 | 3min | 3 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -63,6 +64,9 @@ Recent decisions affecting current work:
 
 - Roadmap: Coarse granularity (4 phases) consolidates the 6-phase research suggestion — scaffold+ingestion+features merged (Phase 1), evaluation+testing+CI merged (Phase 3), dashboard+deployment+docs merged (Phase 4) — to fit the 2-week timeline.
 - Research: Feature engineering (Phase 1) and model/validation ordering (Phase 2) are the highest-leakage-risk work; both are sequenced before any headline metric is reported.
+- [Phase ?]: requirements.txt fully replaced (not appended) with the 4-line D-01 slim list per RESEARCH.md Pitfall 1
+- [Phase ?]: streamlit/plotly added to pyproject.toml [project].dependencies (first-class), not [project.optional-dependencies].dev
+- [Phase ?]: pyarrow bound tightened to >=13.0.0,<25 in both requirements.txt and pyproject.toml per RESEARCH.md Pitfall 5
 
 ### Pending Todos
 
@@ -84,6 +88,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-20T03:16:03.330Z
+Last session: 2026-07-20T17:09:30.895Z
 Stopped at: Phase 4 context gathered
 Resume file: .planning/phases/04-dashboard-deployment-documentation/04-CONTEXT.md

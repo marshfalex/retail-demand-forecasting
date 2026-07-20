@@ -122,7 +122,7 @@ Plans:
 Plans:
 **Wave 1**
 
-- [ ] 04-01-PLAN.md — Slim requirements.txt (D-01), streamlit/plotly in pyproject, .streamlit theme, commit dashboard artifacts (DASH-06, DEPL-02)
+- [x] 04-01-PLAN.md — Slim requirements.txt (D-01), streamlit/plotly in pyproject, .streamlit theme, commit dashboard artifacts (DASH-06, DEPL-02)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -148,4 +148,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Scaffold, Data Ingestion & Feature Engineering | 5/5 | Complete   | 2026-07-16 |
 | 2. Baseline & XGBoost Models with Walk-Forward Validation | 4/4 | Complete   | 2026-07-18 |
 | 3. Evaluation Report, Testing & CI | 5/5 | Complete   | 2026-07-19 |
-| 4. Dashboard, Deployment & Documentation | 0/4 | Not started | - |
+| 4. Dashboard, Deployment & Documentation | 1/4 | In Progress|  |
