@@ -55,9 +55,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Documentation
 
-- [ ] **DOCS-01**: README leads with the problem, headline % improvement result, live demo link, and reproduce steps
-- [ ] **DOCS-02**: README includes a no-leakage methodology section (grouped features + temporal CV)
-- [ ] **DOCS-03**: Screen recording of the working dashboard linked in README
+- [x] **DOCS-01**: README leads with the problem, headline % improvement result, live demo link, and reproduce steps
+- [x] **DOCS-02**: README includes a no-leakage methodology section (grouped features + temporal CV)
+- [x] **DOCS-03**: Screen recording of the working dashboard linked in README
 
 ## v2 Requirements
 
@@ -118,9 +118,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DASH-06 | Phase 4 | Complete |
 | DEPL-01 | Phase 4 | Complete |
 | DEPL-02 | Phase 4 | Complete |
-| DOCS-01 | Phase 4 | Pending |
-| DOCS-02 | Phase 4 | Pending |
-| DOCS-03 | Phase 4 | Pending |
+| DOCS-01 | Phase 4 | Complete |
+| DOCS-02 | Phase 4 | Complete |
+| DOCS-03 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 28 total

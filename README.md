@@ -4,6 +4,42 @@ An end-to-end retail demand forecasting pipeline — Kaggle data to a deployed X
 
 ![CI](https://github.com/marshfalex/retail-demand-forecasting/actions/workflows/ci.yml/badge.svg)
 
+## The Problem
+
+Retailers need to predict next-day unit demand per store/item to avoid stockouts and overstock. This project builds and honestly benchmarks a demand forecasting model against a standard seasonal-naive baseline, end to end — data ingestion, feature engineering, walk-forward validation, and a live dashboard.
+
+**XGBoost improves next-day demand forecast WAPE by 34.7% over a seasonal-naive (lag_7) baseline on a 3-month holdout.**
+
+## Live Demo
+
+[**View Live Demo →**](https://retail-demand-forecasting-marshfalex.streamlit.app/) &nbsp;|&nbsp; [Watch a 60-second walkthrough](https://www.dropbox.com/scl/fi/19phh1laew0lb8wl7fe3s/2026-07-20-17-08-14.mp4?rlkey=3snk8m0jvr4yeub5qs7a2pghk&st=r33h0yba&dl=0)
+
+![Dashboard](reports/dashboard_screenshot.png)
+
+## Results
+
+| Model | RMSE | MAE | WAPE |
+| --- | --- | --- | --- |
+| Seasonal-naive (lag_7) | 12.05 | 9.08 | 16.6% |
+| Seasonal-naive (lag_364) | 10.90 | 8.35 | 15.3% |
+| XGBoost | 7.69 | 5.93 | 10.8% |
+
+Full error-analysis plots (residuals, error by segment, worst-performing series, feature importance) and the complete write-up are in [`reports/evaluation.md`](reports/evaluation.md).
+
+## Reproduce
+
+The full pipeline — raw data to trained model to report — runs in one command:
+
+```
+forecast run
+```
+
+## Methodology
+
+The chronological split is fixed and quoted verbatim from `config.yaml`: train through **2017-06-30**, validation **2017-07-01** to **2017-09-30**, holdout **2017-10-01** to **2017-12-31**. All features (calendar, lag 1/7/14/28/365, rolling windows) are computed per-(store, item) group with shift-before-rolling, preventing both cross-series and future leakage. The XGBoost model is tuned with `TimeSeriesSplit` walk-forward CV, reusing the same shared chronological split function as the final holdout evaluation. Leakage-safety is proven by unit tests (see `tests/test_build_features.py` and `tests/test_split.py`).
+
+For the full methodology, plots, and metric definitions, see [`reports/evaluation.md`](reports/evaluation.md).
+
 ## Setup
 
 1. Create and activate a Python 3.12 virtual environment, then install the project (editable) with dev dependencies:
@@ -23,7 +59,3 @@ An end-to-end retail demand forecasting pipeline — Kaggle data to a deployed X
    This tries `kagglehub` first, falls back to the `kaggle` CLI, skips the download if `data/raw/train.csv` already exists, and prints a clear setup message (not a stack trace) if credentials or rule acceptance are missing.
 
 `kaggle.json`, `access_token`, `.kaggle/`, and `data/raw/` are all gitignored — credentials and raw data never touch git.
-
-## Reproduce
-
-## Methodology
