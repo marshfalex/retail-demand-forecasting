@@ -439,14 +439,14 @@ st.link_button("View source on GitHub", "https://github.com/marshfalex/retail-de
 
 **If this table is empty:** N/A — two low-risk assumptions logged above, both cosmetic/non-blocking if wrong.
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Does Streamlit Community Cloud's runtime container expose a working `git` binary + `.git` history to the deployed app process?**
+1. **[RESOLVED] Does Streamlit Community Cloud's runtime container expose a working `git` binary + `.git` history to the deployed app process?**
    - What we know: Streamlit itself depends on `gitpython` (confirmed via this session's `pip install streamlit` dependency tree), which suggests git tooling is present in Streamlit's own dev-mode file-watching, but this doesn't guarantee the deployed production container retains `.git` or a `git` CLI binary accessible to app-level `subprocess` calls.
    - What's unclear: No official Streamlit Cloud doc confirms or denies `git` CLI availability inside the deployed sandbox; WebSearch found no explicit environment variable exposing the commit SHA either.
    - Recommendation: Implement the git-SHA fetch as best-effort with a try/except returning `None` (already reflected in the Pattern 3 code example), and phrase the fingerprint caption's copy to read naturally with or without a SHA present (D-03's own wording already says "plus the deployed git SHA when available", anticipating this).
 
-2. **Exact wording/placement for the `pyproject.toml` `pyarrow` upper bound.**
+2. **[RESOLVED] Exact wording/placement for the `pyproject.toml` `pyarrow` upper bound.**
    - What we know: `pyarrow>=13.0.0,<25` is confirmed compatible (tested, 51/51 tests pass) with streamlit 1.59.2's constraint.
    - What's unclear: Whether a future pyarrow 25.x+ release (once streamlit itself raises its own upper bound) would need this pin revisited — not a Phase 4 blocker, just a maintenance note.
    - Recommendation: Add the upper bound now for explicitness; no further action needed this phase.
