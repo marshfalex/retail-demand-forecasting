@@ -126,7 +126,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 04-02-PLAN.md — Standalone app.py dashboard (filter/chart/cards/plots/fingerprint) + tests (DASH-01..06, DEPL-01, DEPL-02)
+- [x] 04-02-PLAN.md — Standalone app.py dashboard (filter/chart/cards/plots/fingerprint) + tests (DASH-01..06, DEPL-01, DEPL-02)
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
@@ -148,4 +148,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Scaffold, Data Ingestion & Feature Engineering | 5/5 | Complete   | 2026-07-16 |
 | 2. Baseline & XGBoost Models with Walk-Forward Validation | 4/4 | Complete   | 2026-07-18 |
 | 3. Evaluation Report, Testing & CI | 5/5 | Complete   | 2026-07-19 |
-| 4. Dashboard, Deployment & Documentation | 1/4 | In Progress|  |
+| 4. Dashboard, Deployment & Documentation | 2/4 | In Progress|  |

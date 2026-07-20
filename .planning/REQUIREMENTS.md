@@ -34,16 +34,16 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Dashboard
 
-- [ ] **DASH-01**: User can filter by store and item
-- [ ] **DASH-02**: User sees actual vs. predicted demand chart for the selected series
-- [ ] **DASH-03**: User sees headline metric cards (RMSE/MAE/WAPE + % improvement over baseline)
-- [ ] **DASH-04**: User can view error-by-segment (worst stores/items) breakdown
-- [ ] **DASH-05**: User can view feature importance in-app
+- [x] **DASH-01**: User can filter by store and item
+- [x] **DASH-02**: User sees actual vs. predicted demand chart for the selected series
+- [x] **DASH-03**: User sees headline metric cards (RMSE/MAE/WAPE + % improvement over baseline)
+- [x] **DASH-04**: User can view error-by-segment (worst stores/items) breakdown
+- [x] **DASH-05**: User can view feature importance in-app
 - [x] **DASH-06**: Dashboard loads only precomputed artifacts via `st.cache_data` — no live inference or retraining
 
 ### Deployment
 
-- [ ] **DEPL-01**: Dashboard runs locally with one command
+- [x] **DEPL-01**: Dashboard runs locally with one command
 - [x] **DEPL-02**: Dashboard deployed to Streamlit Community Cloud at a public URL, with deployed predictions verified against local output
 
 ### Repo Engineering
@@ -110,13 +110,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | REPO-01 | Phase 3 | Complete |
 | REPO-02 | Phase 3 | Complete |
 | REPO-03 | Phase 3 | Complete |
-| DASH-01 | Phase 4 | Pending |
-| DASH-02 | Phase 4 | Pending |
-| DASH-03 | Phase 4 | Pending |
-| DASH-04 | Phase 4 | Pending |
-| DASH-05 | Phase 4 | Pending |
+| DASH-01 | Phase 4 | Complete |
+| DASH-02 | Phase 4 | Complete |
+| DASH-03 | Phase 4 | Complete |
+| DASH-04 | Phase 4 | Complete |
+| DASH-05 | Phase 4 | Complete |
 | DASH-06 | Phase 4 | Complete |
-| DEPL-01 | Phase 4 | Pending |
+| DEPL-01 | Phase 4 | Complete |
 | DEPL-02 | Phase 4 | Complete |
 | DOCS-01 | Phase 4 | Pending |
 | DOCS-02 | Phase 4 | Pending |
