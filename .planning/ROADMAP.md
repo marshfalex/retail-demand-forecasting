@@ -130,7 +130,7 @@ Plans:
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 04-03-PLAN.md — Local smoke + push to main, human-verify Streamlit Cloud deploy, fingerprint verify, capture screenshot + recording (DEPL-02)
+- [x] 04-03-PLAN.md — Local smoke + push to main, human-verify Streamlit Cloud deploy, fingerprint verify, capture screenshot + recording (DEPL-02)
 
 **Wave 4** *(blocked on Wave 3 completion)*
 
@@ -148,4 +148,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Scaffold, Data Ingestion & Feature Engineering | 5/5 | Complete   | 2026-07-16 |
 | 2. Baseline & XGBoost Models with Walk-Forward Validation | 4/4 | Complete   | 2026-07-18 |
 | 3. Evaluation Report, Testing & CI | 5/5 | Complete   | 2026-07-19 |
-| 4. Dashboard, Deployment & Documentation | 2/4 | In Progress|  |
+| 4. Dashboard, Deployment & Documentation | 3/4 | In Progress|  |
