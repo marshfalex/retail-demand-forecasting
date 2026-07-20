@@ -36,6 +36,10 @@ forecast run
 
 ## Methodology
 
+The chronological split is fixed and quoted verbatim from `config.yaml`: train through **2017-06-30**, validation **2017-07-01** to **2017-09-30**, holdout **2017-10-01** to **2017-12-31**. All features (calendar, lag 1/7/14/28/365, rolling windows) are computed per-(store, item) group with shift-before-rolling, preventing both cross-series and future leakage. The XGBoost model is tuned with `TimeSeriesSplit` walk-forward CV, reusing the same shared chronological split function as the final holdout evaluation. Leakage-safety is proven by unit tests (see `tests/test_build_features.py` and `tests/test_split.py`).
+
+For the full methodology, plots, and metric definitions, see [`reports/evaluation.md`](reports/evaluation.md).
+
 ## Setup
 
 1. Create and activate a Python 3.12 virtual environment, then install the project (editable) with dev dependencies:
