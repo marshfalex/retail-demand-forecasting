@@ -59,3 +59,8 @@ For the full methodology, plots, and metric definitions, see [`reports/evaluatio
    This tries `kagglehub` first, falls back to the `kaggle` CLI, skips the download if `data/raw/train.csv` already exists, and prints a clear setup message (not a stack trace) if credentials or rule acceptance are missing.
 
 `kaggle.json`, `access_token`, `.kaggle/`, and `data/raw/` are all gitignored — credentials and raw data never touch git.
+
+5. Run the dashboard locally (uses the committed predictions/report artifacts — no pipeline run required):
+   ```
+   streamlit run app.py
+   ```
