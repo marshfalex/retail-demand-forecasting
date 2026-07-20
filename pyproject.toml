@@ -9,7 +9,7 @@ description = "End-to-end retail demand forecasting: Kaggle data to a deployed X
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "pandas==3.0.3",
-    "pyarrow>=13.0.0",
+    "pyarrow>=13.0.0,<25",
     "pandera[pandas]==0.32.1",
     "pyyaml>=6.0",
     "kagglehub>=0.3.1",
@@ -19,6 +19,8 @@ dependencies = [
     "scikit-learn==1.9.0",
     "matplotlib>=3.9",
     "seaborn>=0.13",
+    "streamlit>=1.56.0",
+    "plotly>=6.9.0",
 ]
 
 [project.scripts]
