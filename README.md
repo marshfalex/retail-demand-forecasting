@@ -12,7 +12,7 @@ Retailers need to predict next-day unit demand per store/item to avoid stockouts
 
 ## Live Demo
 
-[**View Live Demo →**](https://retail-demand-forecasting-marshfalex.streamlit.app/) &nbsp;|&nbsp; [Watch a 60-second walkthrough](https://www.dropbox.com/scl/fi/19phh1laew0lb8wl7fe3s/2026-07-20-17-08-14.mp4?rlkey=3snk8m0jvr4yeub5qs7a2pghk&st=r33h0yba&dl=0)
+[**View Live Demo →**](https://retail-demand-forecasting-marshfalex.streamlit.app/) &nbsp;|&nbsp; [Watch a 30-second walkthrough](https://www.dropbox.com/scl/fi/19phh1laew0lb8wl7fe3s/2026-07-20-17-08-14.mp4?rlkey=3snk8m0jvr4yeub5qs7a2pghk&st=r33h0yba&dl=0)
 
 ![Dashboard](reports/dashboard_screenshot.png)
 
