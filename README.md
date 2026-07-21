@@ -1,12 +1,12 @@
 # Retail Demand Forecasting
 
-An end-to-end retail demand forecasting pipeline — Kaggle data to a deployed XGBoost vs. seasonal-naive Streamlit dashboard.
+An end-to-end retail demand forecasting pipeline, from Kaggle data to a deployed XGBoost vs. seasonal-naive Streamlit dashboard.
 
 ![CI](https://github.com/marshfalex/retail-demand-forecasting/actions/workflows/ci.yml/badge.svg)
 
 ## The Problem
 
-Retailers need to predict next-day unit demand per store/item to avoid stockouts and overstock. This project builds and honestly benchmarks a demand forecasting model against a standard seasonal-naive baseline, end to end — data ingestion, feature engineering, walk-forward validation, and a live dashboard.
+Retailers need to predict next-day unit demand per store/item to avoid stockouts and overstock. This project builds and honestly benchmarks a demand forecasting model against a standard seasonal-naive baseline, end to end: data ingestion, feature engineering, walk-forward validation, and a live dashboard.
 
 **XGBoost improves next-day demand forecast WAPE by 34.7% over a seasonal-naive (lag_7) baseline on a 3-month holdout.**
 
@@ -28,7 +28,7 @@ Full error-analysis plots (residuals, error by segment, worst-performing series,
 
 ## Reproduce
 
-The full pipeline — raw data to trained model to report — runs in one command:
+The full pipeline, from raw data to trained model to report, runs in one command:
 
 ```
 forecast run
@@ -58,9 +58,9 @@ For the full methodology, plots, and metric definitions, see [`reports/evaluatio
    ```
    This tries `kagglehub` first, falls back to the `kaggle` CLI, skips the download if `data/raw/train.csv` already exists, and prints a clear setup message (not a stack trace) if credentials or rule acceptance are missing.
 
-`kaggle.json`, `access_token`, `.kaggle/`, and `data/raw/` are all gitignored — credentials and raw data never touch git.
+`kaggle.json`, `access_token`, `.kaggle/`, and `data/raw/` are all gitignored, so credentials and raw data never touch git.
 
-5. Run the dashboard locally (uses the committed predictions/report artifacts — no pipeline run required):
+5. Run the dashboard locally (uses the committed predictions/report artifacts, no pipeline run required):
    ```
    streamlit run app.py
    ```
